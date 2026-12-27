@@ -8,6 +8,7 @@ from torch import nn
 import copy
 import random
 import time
+from functools import lru_cache
 from dataclasses import dataclass, field
 from sklearn.metrics import average_precision_score, roc_auc_score
 from core import Config
@@ -132,6 +133,18 @@ def trace_shapes(model: nn.Module, batch_x: torch.Tensor) -> list[dict]:
 # ======================================================================
 # PART: TRAIN
 # ======================================================================
+@lru_cache(maxsize=None)                             # so the message is printed only once
+def resolve_device(setting: str = "auto") -> torch.device:
+    """auto -> GPU when torch.cuda.is_available(), otherwise CPU."""
+    gpu = torch.cuda.is_available()
+    if setting == "auto" or (setting.startswith("cuda") and not gpu):
+        setting = "cuda" if gpu else "cpu"
+    if setting.startswith("cuda"):
+        print(f"GPU found: {torch.cuda.get_device_name(0)} -> using GPU (parallel processing)")
+    else:
+        print("Using CPU")
+    return torch.device(setting)
+    
 def set_seed(seed: int) -> None:
     """Make runs repeatable (same seed -> same initial weights and batch order on the same machine)."""
     random.seed(seed)
@@ -238,7 +251,7 @@ def train_with_params(params: dict, arrays: dict, cfg: Config, on_epoch=None, se
     """Build a FRESH model + optimizer and train it with ``params``. Returns (model, FitResult, pos_weight)."""
     seed = cfg.seed if seed is None else seed
     set_seed(seed)
-    device = torch.device(cfg["pytorch"]["device"])
+    device = resolve_device(cfg["pytorch"]["device"])
     input_dim = arrays["X_train"].shape[1]
     model = build_model(input_dim, params).to(device)
 
@@ -255,9 +268,10 @@ def train_with_params(params: dict, arrays: dict, cfg: Config, on_epoch=None, se
 
 
 @torch.no_grad()
-def predict_proba_array(model, X: np.ndarray, device="cpu") -> np.ndarray:
+def predict_proba_array(model, X: np.ndarray) -> np.ndarray:
     """Failure probability for every row of an already-preprocessed float32 array."""
     model.eval()
+    device = next(model.parameters()).device          # same device as the model
     logits = model(torch.as_tensor(X, dtype=torch.float32, device=device))
     return torch.sigmoid(logits).cpu().numpy().ravel()
 
@@ -274,7 +288,10 @@ class TorchPredictor:
         self.preprocessor = preprocessor
         self.model = model_from_architecture(checkpoint["arch"])
         self.model.load_state_dict(checkpoint["state_dict"])
+        self.device = resolve_device(cfg["pytorch"]["device"])
+        self.model.to(self.device)
         self.model.eval()
+        
         self.threshold = float(checkpoint["threshold"])
         expected = list(checkpoint["input_columns"])
         if expected != cfg.feature_columns:
@@ -293,15 +310,15 @@ class TorchPredictor:
     @torch.no_grad()
     def predict_proba(self, df: pd.DataFrame) -> np.ndarray:
         clean, _ = validate_inference_frame(df, self.cfg)
-        x = torch.as_tensor(transform(self.preprocessor, clean, self.cfg))
-        return torch.sigmoid(self.model(x)).numpy().ravel()
+        x = torch.as_tensor(transform(self.preprocessor, clean, self.cfg)).to(self.device)
+        return torch.sigmoid(self.model(x)).cpu().numpy().ravel()
 
     @torch.no_grad()
     def predict_frame(self, df: pd.DataFrame) -> tuple[pd.DataFrame, ValidationReport]:
         """Returns (predictions aligned with df rows, validation report with warnings)."""
         clean, report = validate_inference_frame(df, self.cfg)
-        x = torch.as_tensor(transform(self.preprocessor, clean, self.cfg))
-        proba = torch.sigmoid(self.model(x)).numpy().ravel()
+        x = torch.as_tensor(transform(self.preprocessor, clean, self.cfg)).to(self.device)
+        proba = torch.sigmoid(self.model(x)).cpu().numpy().ravel()
         return score_frame(proba, self.threshold, self.cfg, df.index), report
 
 
