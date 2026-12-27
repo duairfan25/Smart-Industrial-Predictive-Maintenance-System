@@ -64,7 +64,7 @@ pytorch:
   monitor: "pr_auc"               # validation metric used for early stopping / best checkpoint
   optimizer: "adamw"
   use_pos_weight: true            # pos_weight = n_negative / n_positive (train labels only)
-  device: "cpu"
+  device: "auto"                  # auto = GPU if available, else CPU
   # Used only if the Optuna stage was skipped.
   default_params:
     learning_rate: 0.001
