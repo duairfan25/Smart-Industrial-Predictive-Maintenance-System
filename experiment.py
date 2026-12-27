@@ -188,8 +188,10 @@ def batch_trace(model, arrays, params, cfg, pos_weight) -> dict:
     loader = make_loader(arrays["X_train"], arrays["y_train"], int(params["batch_size"]), True, cfg.seed)
     x, y = next(iter(loader))
     model.eval()
+    device = next(model.parameters()).device
+    x, y = x.to(device), y.to(device)
     logits = model(x)
-    loss = torch.nn.BCEWithLogitsLoss(pos_weight=torch.tensor([pos_weight]))(logits, y)
+    loss = torch.nn.BCEWithLogitsLoss(pos_weight=torch.tensor([pos_weight], device=device))(logits, y)
     return {"batch_size": int(x.shape[0]), "input_shape": list(x.shape), "target_shape": list(y.shape),
             "logits_shape": list(logits.shape), "loss_value": float(loss.item()),
             "loss_function": f"BCEWithLogitsLoss(pos_weight={pos_weight:.3f})",
