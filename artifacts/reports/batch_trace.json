@@ -1,105 +1,105 @@
 {
-  "batch_size": 64,
+  "batch_size": 128,
   "input_shape": [
-    64,
+    128,
     8
   ],
   "target_shape": [
-    64,
+    128,
     1
   ],
   "logits_shape": [
-    64,
+    128,
     1
   ],
-  "loss_value": 0.12643346190452576,
+  "loss_value": 0.14287462830543518,
   "loss_function": "BCEWithLogitsLoss(pos_weight=28.536)",
   "layers": [
     {
       "step": 0,
-      "layer": "Linear(8->64)",
+      "layer": "Linear(8->128)",
       "input_shape": [
-        64,
+        128,
         8
       ],
       "output_shape": [
-        64,
-        64
+        128,
+        128
       ]
     },
     {
       "step": 1,
       "layer": "ReLU",
       "input_shape": [
-        64,
-        64
+        128,
+        128
       ],
       "output_shape": [
-        64,
-        64
+        128,
+        128
       ]
     },
     {
       "step": 2,
       "layer": "Dropout",
       "input_shape": [
-        64,
-        64
+        128,
+        128
       ],
       "output_shape": [
-        64,
-        64
+        128,
+        128
       ]
     },
     {
       "step": 3,
-      "layer": "Linear(64->64)",
+      "layer": "Linear(128->128)",
       "input_shape": [
-        64,
-        64
+        128,
+        128
       ],
       "output_shape": [
-        64,
-        64
+        128,
+        128
       ]
     },
     {
       "step": 4,
       "layer": "ReLU",
       "input_shape": [
-        64,
-        64
+        128,
+        128
       ],
       "output_shape": [
-        64,
-        64
+        128,
+        128
       ]
     },
     {
       "step": 5,
       "layer": "Dropout",
       "input_shape": [
-        64,
-        64
+        128,
+        128
       ],
       "output_shape": [
-        64,
-        64
+        128,
+        128
       ]
     },
     {
       "step": 6,
-      "layer": "Linear(64->1)",
+      "layer": "Linear(128->1)",
       "input_shape": [
-        64,
-        64
+        128,
+        128
       ],
       "output_shape": [
-        64,
+        128,
         1
       ]
     }
   ],
-  "n_parameters": 4801,
+  "n_parameters": 17793,
   "note": "Shapes are [batch, features]. Dropout is inactive in eval mode so the trace is deterministic."
 }

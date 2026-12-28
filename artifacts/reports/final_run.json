@@ -1,8 +1,8 @@
 {
-  "run_id": "a6d4a2228f6a450b854980cee4138785",
+  "run_id": "3bcc22cd2239474f8caa047329f7176e",
   "experiment_id": "1",
-  "tracking_uri": "sqlite:///D:/Desktop/my project/mlflow.db",
-  "model_uri_pytorch": "runs:/a6d4a2228f6a450b854980cee4138785/model",
-  "model_uri_pyfunc": "runs:/a6d4a2228f6a450b854980cee4138785/model_with_preprocessing",
-  "created_utc": "2026-12-27T22:16:13+00:00"
+  "tracking_uri": "sqlite:///C:/Users/laptop/Documents/PAI/predictive_maintenance_full/p3full/mlflow.db",
+  "model_uri_pytorch": "runs:/3bcc22cd2239474f8caa047329f7176e/model",
+  "model_uri_pyfunc": "runs:/3bcc22cd2239474f8caa047329f7176e/model_with_preprocessing",
+  "created_utc": "2026-12-28T10:16:03+00:00"
 }

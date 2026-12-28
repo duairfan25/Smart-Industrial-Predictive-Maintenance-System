@@ -6,25 +6,25 @@
   "n_pruned": 26,
   "n_failed": 0,
   "objective": "val_pr_auc",
-  "best_trial_number": 8,
-  "best_value": 0.7480139648708166,
+  "best_trial_number": 28,
+  "best_value": 0.770919575478636,
   "best_params": {
-    "learning_rate": 0.002575373524861562,
-    "batch_size": 64,
+    "learning_rate": 0.0034143903056089234,
+    "batch_size": 128,
     "n_hidden_layers": 2,
-    "hidden_units": 64,
+    "hidden_units": 128,
     "dropout": 0.2,
-    "weight_decay": 0.001052457468133564
+    "weight_decay": 2.8939569142117616e-06
   },
   "param_importance": {
-    "learning_rate": 0.31141977004999055,
-    "batch_size": 0.23533511727759843,
-    "hidden_units": 0.17324461152201256,
-    "n_hidden_layers": 0.09890496297013678,
-    "dropout": 0.09841589333242096,
-    "weight_decay": 0.08267964484784078
+    "learning_rate": 0.5774741965716793,
+    "dropout": 0.38366603069625316,
+    "hidden_units": 0.015622121533280315,
+    "batch_size": 0.015377868736389433,
+    "n_hidden_layers": 0.004823544401320685,
+    "weight_decay": 0.0030362380610771014
   },
   "sampler": "TPE (seed 42)",
   "pruner": "MedianPruner",
-  "seconds": 528.3
+  "seconds": 690.8
 }

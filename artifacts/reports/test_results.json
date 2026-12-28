@@ -1,0 +1,77 @@
+{
+  "evaluated_utc": "2026-12-28T10:16:58+00:00",
+  "split_sizes": {
+    "train": 7000,
+    "val": 1500,
+    "test": 1500
+  },
+  "evaluated_once": true,
+  "thresholds_frozen_on": "validation split",
+  "models": {
+    "PyTorch MLP": {
+      "metrics": {
+        "threshold": 0.7380264401435852,
+        "precision": 0.45098039215686275,
+        "recall": 0.9019607843137255,
+        "f1": 0.6013071895424836,
+        "pr_auc": 0.8205959392593686,
+        "roc_auc": 0.9819889308380356,
+        "accuracy": 0.9593333333333334,
+        "tn": 1393,
+        "fp": 56,
+        "fn": 5,
+        "tp": 46,
+        "support_failure": 51,
+        "support_no_failure": 1449,
+        "n": 1500
+      },
+      "bootstrap_95ci": {
+        "f1": [
+          0.5100671140939598,
+          0.6849999999999999
+        ],
+        "recall": [
+          0.8211487206823028,
+          0.9782742316784869
+        ],
+        "pr_auc": [
+          0.727811375322893,
+          0.9092750204469994
+        ]
+      }
+    },
+    "Scikit-learn baseline": {
+      "metrics": {
+        "threshold": 0.17,
+        "precision": 0.5921052631578947,
+        "recall": 0.8823529411764706,
+        "f1": 0.7086614173228346,
+        "pr_auc": 0.8356214005072751,
+        "roc_auc": 0.9754529831256173,
+        "accuracy": 0.9753333333333334,
+        "tn": 1418,
+        "fp": 31,
+        "fn": 6,
+        "tp": 45,
+        "support_failure": 51,
+        "support_no_failure": 1449,
+        "n": 1500
+      },
+      "bootstrap_95ci": {
+        "f1": [
+          0.612741046831956,
+          0.7974834437086091
+        ],
+        "recall": [
+          0.7924528301886793,
+          0.9655367231638418
+        ],
+        "pr_auc": [
+          0.7419342985363749,
+          0.9164238579631369
+        ]
+      }
+    }
+  },
+  "interpretation": "Test PR-AUC: PyTorch MLP 0.821 vs Scikit-learn baseline 0.836. Test F1 at the frozen thresholds: 0.601 vs 0.709; recall 0.902 vs 0.882; precision 0.451 vs 0.592. The 95% bootstrap intervals of the two PR-AUC values overlap, so this test set does not show that either model is better. The test set contains only 51 failures, so differences of a few points are within sampling noise."
+}
