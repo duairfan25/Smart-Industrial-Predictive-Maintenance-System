@@ -1,29 +1,22 @@
+# Environment and cache (every computer creates its own)
 venv/
+.venv/
 __pycache__/
-mlflow.db
+*.pyc
+.pytest_cache/
+
+# Secrets (never upload)
+.env
+.streamlit/secrets.toml
+
+# MLflow model copies and database backups (local only)
 mlruns/
+mlflow_backup*.db
 
-artifacts/*
-
-# Trained models
-!artifacts/checkpoints/
-artifacts/checkpoints/*
-!artifacts/checkpoints/best_model.pt
-!artifacts/checkpoints/sklearn_baseline.joblib
-
-# Pipeline reports
-!artifacts/reports/
-!artifacts/reports/**
+# Private notes
 artifacts/reports/VIVA_CHEATSHEET.md
 
-# Preprocessing files
-!artifacts/preprocessing/
-!artifacts/preprocessing/**
-
-# Optuna results
-!artifacts/optuna/
-!artifacts/optuna/**
-
-reports/figures/
-data/processed/
-.pytest_cache/
+# NOT ignored on purpose, the web app needs these:
+# artifacts/  reports/figures/  data/  mlflow.db
+mlflow_old.db
+mlruns_old/
