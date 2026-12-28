@@ -423,7 +423,7 @@ def page_lab() -> None:
     st.markdown("#### Best PyTorch run")
     final = rj("final_run.json")
     if final:
-        mlflow.set_tracking_uri(final["tracking_uri"])
+        mlflow.set_tracking_uri(mlu.tracking_uri(CFG))
         client = mlflow.tracking.MlflowClient()
         run = client.get_run(final["run_id"])
         c = st.columns(2)
@@ -441,13 +441,17 @@ def page_lab() -> None:
         if st.button("Load model from MLflow and predict the example row", key="lab_predict"):
             d = input_defaults()
             example = pd.DataFrame([{"Type": "M", **{k: round(v, 1) for k, v in d.items()}}])
-            with st.spinner("Loading the logged model..."):
-                loaded = mlflow.pyfunc.load_model(final["model_uri_pyfunc"])
-                out = loaded.predict(example)
-            st.write("Input (training medians):")
-            st.dataframe(example, hide_index=True)
-            st.write("Prediction from the model loaded via MLflow:")
-            st.dataframe(out, hide_index=True)
+            try:
+                with st.spinner("Loading the logged model..."):
+                    loaded = mlflow.pyfunc.load_model(final["model_uri_pyfunc"])
+                    out = loaded.predict(example)
+            except Exception:
+                st.info("The MLflow model files are stored on the training computer only, so this button works there.")
+            else:
+                st.write("Input (training medians):")
+                st.dataframe(example, hide_index=True)
+                st.write("Prediction from the model loaded via MLflow:")
+                st.dataframe(out, hide_index=True)
 
     st.markdown("#### Optuna study")
     study, trials = rj("optuna_study_summary.json"), rcsv("optuna_trials.csv")
