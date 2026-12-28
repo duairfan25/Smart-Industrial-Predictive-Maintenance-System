@@ -3,7 +3,11 @@ __pycache__/
 mlflow.db
 mlruns/
 
-artifacts/
+artifacts/*
+!artifacts/checkpoints/
+artifacts/checkpoints/*
+!artifacts/checkpoints/best_model.pt
+!artifacts/checkpoints/sklearn_baseline.joblib
 reports/figures/
 data/processed/
 .pytest_cache/
