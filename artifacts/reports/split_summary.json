@@ -1,0 +1,44 @@
+{
+  "seed": 42,
+  "fractions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "sizes": {
+    "train": 7000,
+    "val": 1500,
+    "test": 1500
+  },
+  "positives": {
+    "train": 237,
+    "val": 51,
+    "test": 51
+  },
+  "failure_rate": {
+    "train": 0.033857142857142856,
+    "val": 0.034,
+    "test": 0.034
+  },
+  "features": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Type"
+  ],
+  "excluded": {
+    "identifiers": [
+      "UDI",
+      "Product ID"
+    ],
+    "leakage": [
+      "TWF",
+      "HDF",
+      "PWF",
+      "OSF",
+      "RNF"
+    ]
+  }
+}

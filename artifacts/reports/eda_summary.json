@@ -1,0 +1,20 @@
+{
+  "figures": [
+    "eda_01_target_balance.png",
+    "eda_02_distributions.png",
+    "eda_03_correlation.png",
+    "eda_04_failure_by_type.png",
+    "eda_05_torque_vs_speed.png"
+  ],
+  "train_rows": 7000,
+  "failure_share_percent": 3.39,
+  "majority_class_accuracy": 0.9661,
+  "imbalance_note": "A model that always predicts 'no failure' would be 96.6% accurate and catch zero failures, so accuracy alone is not a useful headline metric. This project reports precision, recall, F1, PR-AUC and ROC-AUC instead.",
+  "correlation_with_target": {
+    "Air temperature [K]": 0.098,
+    "Process temperature [K]": 0.044,
+    "Rotational speed [rpm]": -0.052,
+    "Torque [Nm]": 0.2,
+    "Tool wear [min]": 0.094
+  }
+}

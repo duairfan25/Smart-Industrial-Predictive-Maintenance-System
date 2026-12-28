@@ -1,0 +1,43 @@
+{
+  "input_columns": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Type"
+  ],
+  "output_features": [
+    "num__Air temperature [K]",
+    "num__Process temperature [K]",
+    "num__Rotational speed [rpm]",
+    "num__Torque [Nm]",
+    "num__Tool wear [min]",
+    "cat__Type_H",
+    "cat__Type_L",
+    "cat__Type_M"
+  ],
+  "n_output_features": 8,
+  "categories": {
+    "Type": [
+      "H",
+      "L",
+      "M"
+    ]
+  },
+  "fitted_on": "training split only",
+  "numeric_means": {
+    "Air temperature [K]": 300.0044428571428,
+    "Process temperature [K]": 310.00678571428574,
+    "Rotational speed [rpm]": 1539.0331428571428,
+    "Torque [Nm]": 39.989242857142855,
+    "Tool wear [min]": 107.87628571428571
+  },
+  "numeric_stds": {
+    "Air temperature [K]": 1.998617801922935,
+    "Process temperature [K]": 1.4857363580091199,
+    "Rotational speed [rpm]": 180.02756309237648,
+    "Torque [Nm]": 9.977077871566712,
+    "Tool wear [min]": 63.40149712453684
+  }
+}

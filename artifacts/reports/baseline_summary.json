@@ -1,0 +1,38 @@
+{
+  "model_name": "Random Forest (tuned)",
+  "label": "Scikit-learn baseline",
+  "selected_by": "validation PR-AUC",
+  "tuned_rf_best_params": {
+    "class_weight": "balanced_subsample",
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "n_estimators": 300
+  },
+  "tuned_rf_cv_pr_auc": 0.7035187487658199,
+  "threshold": {
+    "threshold": 0.17,
+    "objective": "recall_at_min_precision",
+    "note": "highest recall with validation precision >= 0.5",
+    "val_precision": 0.5652173913043478,
+    "val_recall": 0.7647058823529411,
+    "min_precision": 0.5
+  },
+  "validation_metrics": {
+    "threshold": 0.17,
+    "precision": 0.5652173913043478,
+    "recall": 0.7647058823529411,
+    "f1": 0.65,
+    "pr_auc": 0.7331222716846626,
+    "roc_auc": 0.9416230260220031,
+    "accuracy": 0.972,
+    "tn": 1419,
+    "fp": 30,
+    "fn": 12,
+    "tp": 39,
+    "support_failure": 51,
+    "support_no_failure": 1449,
+    "n": 1500
+  },
+  "seconds": 50.8,
+  "mlflow_run_id": "de21bfa22d08437db2bb0c8270a09221"
+}

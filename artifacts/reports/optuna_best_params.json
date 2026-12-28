@@ -1,0 +1,12 @@
+{
+  "params": {
+    "learning_rate": 0.002575373524861562,
+    "batch_size": 64,
+    "n_hidden_layers": 2,
+    "hidden_units": 64,
+    "dropout": 0.2,
+    "weight_decay": 0.001052457468133564
+  },
+  "val_pr_auc": 0.7480139648708166,
+  "trial_number": 8
+}

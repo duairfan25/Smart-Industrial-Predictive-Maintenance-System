@@ -1,0 +1,105 @@
+{
+  "batch_size": 64,
+  "input_shape": [
+    64,
+    8
+  ],
+  "target_shape": [
+    64,
+    1
+  ],
+  "logits_shape": [
+    64,
+    1
+  ],
+  "loss_value": 0.12643346190452576,
+  "loss_function": "BCEWithLogitsLoss(pos_weight=28.536)",
+  "layers": [
+    {
+      "step": 0,
+      "layer": "Linear(8->64)",
+      "input_shape": [
+        64,
+        8
+      ],
+      "output_shape": [
+        64,
+        64
+      ]
+    },
+    {
+      "step": 1,
+      "layer": "ReLU",
+      "input_shape": [
+        64,
+        64
+      ],
+      "output_shape": [
+        64,
+        64
+      ]
+    },
+    {
+      "step": 2,
+      "layer": "Dropout",
+      "input_shape": [
+        64,
+        64
+      ],
+      "output_shape": [
+        64,
+        64
+      ]
+    },
+    {
+      "step": 3,
+      "layer": "Linear(64->64)",
+      "input_shape": [
+        64,
+        64
+      ],
+      "output_shape": [
+        64,
+        64
+      ]
+    },
+    {
+      "step": 4,
+      "layer": "ReLU",
+      "input_shape": [
+        64,
+        64
+      ],
+      "output_shape": [
+        64,
+        64
+      ]
+    },
+    {
+      "step": 5,
+      "layer": "Dropout",
+      "input_shape": [
+        64,
+        64
+      ],
+      "output_shape": [
+        64,
+        64
+      ]
+    },
+    {
+      "step": 6,
+      "layer": "Linear(64->1)",
+      "input_shape": [
+        64,
+        64
+      ],
+      "output_shape": [
+        64,
+        1
+      ]
+    }
+  ],
+  "n_parameters": 4801,
+  "note": "Shapes are [batch, features]. Dropout is inactive in eval mode so the trace is deterministic."
+}

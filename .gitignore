@@ -4,10 +4,26 @@ mlflow.db
 mlruns/
 
 artifacts/*
+
+# Trained models
 !artifacts/checkpoints/
 artifacts/checkpoints/*
 !artifacts/checkpoints/best_model.pt
 !artifacts/checkpoints/sklearn_baseline.joblib
+
+# Pipeline reports
+!artifacts/reports/
+!artifacts/reports/**
+artifacts/reports/VIVA_CHEATSHEET.md
+
+# Preprocessing files
+!artifacts/preprocessing/
+!artifacts/preprocessing/**
+
+# Optuna results
+!artifacts/optuna/
+!artifacts/optuna/**
+
 reports/figures/
 data/processed/
 .pytest_cache/

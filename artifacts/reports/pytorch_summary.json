@@ -1,0 +1,69 @@
+{
+  "label": "PyTorch MLP",
+  "params_source": "optuna_best_trial",
+  "params": {
+    "learning_rate": 0.002575373524861562,
+    "batch_size": 64,
+    "n_hidden_layers": 2,
+    "hidden_units": 64,
+    "dropout": 0.2,
+    "weight_decay": 0.001052457468133564
+  },
+  "architecture": {
+    "input_dim": 8,
+    "hidden_units": [
+      64,
+      64
+    ],
+    "dropout": 0.2
+  },
+  "n_parameters": 4801,
+  "pos_weight": 28.535864978902953,
+  "best_epoch": 45,
+  "epochs_run": 60,
+  "stopped_early": true,
+  "training_seconds": 32.7,
+  "threshold": {
+    "threshold": 0.8590143322944641,
+    "objective": "recall_at_min_precision",
+    "note": "highest recall with validation precision >= 0.5",
+    "val_precision": 0.6333333253860474,
+    "val_recall": 0.7450980544090271,
+    "min_precision": 0.5
+  },
+  "validation_metrics": {
+    "threshold": 0.8590143322944641,
+    "precision": 0.6333333333333333,
+    "recall": 0.7450980392156863,
+    "f1": 0.6846846846846847,
+    "pr_auc": 0.7480139521998568,
+    "roc_auc": 0.9342074994248908,
+    "accuracy": 0.9766666666666667,
+    "tn": 1427,
+    "fp": 22,
+    "fn": 13,
+    "tp": 38,
+    "support_failure": 51,
+    "support_no_failure": 1449,
+    "n": 1500
+  },
+  "overfitting": {
+    "min_val_loss_epoch": 10,
+    "best_checkpoint_epoch": 45,
+    "overfitting_detected": true,
+    "epochs_run": 60,
+    "summary": "Validation loss is lowest at epoch 10 and then rises while training loss keeps falling, so overfitting begins after epoch 10. The saved checkpoint comes from epoch 45 (best validation pr_auc); early stopping ended training and restored it."
+  },
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.16.0+cpu"
+  },
+  "mlflow": {
+    "run_id": "a6d4a2228f6a450b854980cee4138785",
+    "experiment_id": "1",
+    "tracking_uri": "sqlite:///D:/Desktop/my project/mlflow.db",
+    "model_uri_pytorch": "runs:/a6d4a2228f6a450b854980cee4138785/model",
+    "model_uri_pyfunc": "runs:/a6d4a2228f6a450b854980cee4138785/model_with_preprocessing",
+    "created_utc": "2026-12-27T22:16:13+00:00"
+  }
+}
